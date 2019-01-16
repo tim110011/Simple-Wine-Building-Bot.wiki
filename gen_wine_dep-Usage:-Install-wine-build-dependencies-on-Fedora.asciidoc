@@ -1,0 +1,10 @@
+. run `sudo dnf builddep wine`
+. Copy output lines between "Installing:" and "Installing dependencies:" and save it to a file: `fedora_wine_dep.txt`
+. run `gen_wine_dep fedora_wine_dep.txt` it's output file is `depcmd.txt`
+. Paste content of `depcmd.txt` to terminal and execute it, exam package conflict:
+
+  conflicts between attempted installs of thispackage-1.0-1.fc29.x86_64 and thispackage-1.0-1.fc29.i686
+
+. Edit `depcmd.txt`, modify `thispackage.{x86_64,i686}` to `thispackage`, then re-run the command.
+
+
